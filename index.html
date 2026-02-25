@@ -1,0 +1,455 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>RazorEdge AI — AI Power. Made Simple.</title>
+<meta name="description" content="Pre-configured AI hardware for South African businesses. No technical skills needed. Plug in and go.">
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cpolygon points='4,28 16,2 20,2 8,28' fill='%2300D4AA'/%3E%3Cpolygon points='14,28 26,2 28,2 16,28' fill='%2300D4AA' opacity='0.6'/%3E%3Ccircle cx='22' cy='10' r='2.5' fill='%2300D4AA'/%3E%3Ccircle cx='26' cy='18' r='1.5' fill='%2300D4AA' opacity='0.7'/%3E%3Cline x1='22' y1='10' x2='26' y2='18' stroke='%2300D4AA' stroke-width='0.8' opacity='0.5'/%3E%3C/svg%3E">
+<style>
+*,*::before,*::after{margin:0;padding:0;box-sizing:border-box}
+:root{--accent:#00D4AA;--accent2:#00b894;--bg:#0a0e17;--bg2:#111827;--bg3:#1a2235;--text:#e2e8f0;--text2:#94a3b8;--radius:12px}
+html{scroll-behavior:smooth;font-size:16px}
+body{font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,sans-serif;background:var(--bg);color:var(--text);line-height:1.6;overflow-x:hidden}
+a{color:var(--accent);text-decoration:none}
+.container{max-width:1100px;margin:0 auto;padding:0 24px}
+
+/* NAV */
+nav{position:fixed;top:0;left:0;right:0;z-index:100;background:rgba(10,14,23,.85);backdrop-filter:blur(16px);border-bottom:1px solid rgba(255,255,255,.06);padding:16px 0}
+nav .container{display:flex;justify-content:space-between;align-items:center}
+.logo{display:inline-flex;align-items:center;gap:10px;font-size:1.4rem;font-weight:800;letter-spacing:-0.5px}
+.logo span{color:var(--accent)}
+.logo-svg{flex-shrink:0}
+nav ul{display:flex;gap:28px;list-style:none}
+nav ul a{color:var(--text2);font-size:.9rem;transition:color .2s}
+nav ul a:hover{color:var(--accent)}
+.nav-cta{background:var(--accent);color:var(--bg)!important;padding:8px 20px;border-radius:8px;font-weight:600;font-size:.85rem;transition:transform .2s,box-shadow .2s}
+.nav-cta:hover{transform:translateY(-1px);box-shadow:0 4px 20px rgba(0,212,170,.3)}
+.menu-toggle{display:none;background:none;border:none;color:var(--text);font-size:1.5rem;cursor:pointer}
+
+/* ANIMATIONS */
+@keyframes fadeUp{from{opacity:0;transform:translateY(30px)}to{opacity:1;transform:translateY(0)}}
+@keyframes pulse{0%,100%{opacity:1}50%{opacity:.5}}
+@keyframes float{0%,100%{transform:translateY(0)}50%{transform:translateY(-10px)}}
+.fade-up{animation:fadeUp .8s ease both}
+.delay-1{animation-delay:.15s}
+.delay-2{animation-delay:.3s}
+.delay-3{animation-delay:.45s}
+
+/* HERO */
+.hero{min-height:100vh;display:flex;align-items:center;padding:120px 0 80px;position:relative;overflow:hidden}
+.hero::before{content:'';position:absolute;top:-50%;right:-30%;width:800px;height:800px;background:radial-gradient(circle,rgba(0,212,170,.08) 0%,transparent 70%);pointer-events:none}
+.hero::after{content:'';position:absolute;bottom:-20%;left:-20%;width:600px;height:600px;background:radial-gradient(circle,rgba(0,212,170,.05) 0%,transparent 70%);pointer-events:none}
+.hero-content{position:relative;z-index:1;max-width:700px}
+.hero-badge{display:inline-block;background:rgba(0,212,170,.1);border:1px solid rgba(0,212,170,.25);color:var(--accent);padding:6px 16px;border-radius:50px;font-size:.8rem;font-weight:600;letter-spacing:1px;text-transform:uppercase;margin-bottom:24px}
+.hero h1{font-size:clamp(2.5rem,6vw,4rem);font-weight:800;line-height:1.1;letter-spacing:-1px;margin-bottom:20px}
+.hero h1 span{background:linear-gradient(135deg,var(--accent),#00e5ff);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text}
+.hero p{font-size:1.2rem;color:var(--text2);max-width:540px;margin-bottom:36px}
+.btn{display:inline-block;padding:16px 36px;border-radius:10px;font-weight:700;font-size:1rem;transition:all .3s;cursor:pointer;border:none}
+.btn-primary{background:var(--accent);color:var(--bg);box-shadow:0 4px 24px rgba(0,212,170,.25)}
+.btn-primary:hover{transform:translateY(-2px);box-shadow:0 8px 32px rgba(0,212,170,.35)}
+.btn-outline{border:2px solid rgba(0,212,170,.4);color:var(--accent);background:transparent;margin-left:12px}
+.btn-outline:hover{border-color:var(--accent);background:rgba(0,212,170,.08)}
+.hero-buttons{display:flex;flex-wrap:wrap;gap:12px}
+.hero-stats{display:flex;gap:48px;margin-top:56px;padding-top:32px;border-top:1px solid rgba(255,255,255,.06)}
+.hero-stats div{text-align:left}
+.hero-stats strong{display:block;font-size:1.8rem;font-weight:800;color:var(--accent)}
+.hero-stats span{font-size:.85rem;color:var(--text2)}
+
+/* SECTIONS */
+section{padding:100px 0}
+.section-label{color:var(--accent);font-size:.8rem;font-weight:700;letter-spacing:2px;text-transform:uppercase;margin-bottom:12px}
+.section-title{font-size:clamp(1.8rem,4vw,2.6rem);font-weight:800;letter-spacing:-0.5px;margin-bottom:16px;line-height:1.2}
+.section-sub{color:var(--text2);font-size:1.05rem;max-width:600px;margin-bottom:48px}
+
+/* PROBLEM */
+.problem{background:var(--bg2)}
+.problem-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:24px;margin-top:48px}
+.problem-card{background:var(--bg3);border:1px solid rgba(255,255,255,.06);border-radius:var(--radius);padding:32px;transition:transform .3s,border-color .3s}
+.problem-card:hover{transform:translateY(-4px);border-color:rgba(0,212,170,.2)}
+.problem-icon{font-size:2rem;margin-bottom:16px}
+.problem-card h3{font-size:1.1rem;margin-bottom:8px}
+.problem-card p{color:var(--text2);font-size:.92rem}
+
+/* SOLUTION */
+.solution-flex{display:flex;gap:60px;align-items:center;margin-top:48px}
+.solution-text{flex:1}
+.solution-text h3{font-size:1.3rem;margin-bottom:12px}
+.solution-text p{color:var(--text2);margin-bottom:24px}
+.solution-features{list-style:none}
+.solution-features li{padding:10px 0;display:flex;align-items:center;gap:12px;color:var(--text2)}
+.solution-features li::before{content:'✓';color:var(--accent);font-weight:700;font-size:1.1rem}
+.solution-visual{flex:1;display:flex;justify-content:center}
+.box-visual{width:260px;height:260px;background:linear-gradient(135deg,var(--bg3),var(--bg2));border:2px solid rgba(0,212,170,.2);border-radius:24px;display:flex;flex-direction:column;align-items:center;justify-content:center;animation:float 4s ease-in-out infinite;box-shadow:0 20px 60px rgba(0,212,170,.08)}
+.box-visual .icon{font-size:4rem;margin-bottom:16px}
+.box-visual span{color:var(--accent);font-weight:700;font-size:1.1rem}
+
+/* HOW IT WORKS */
+.how{background:var(--bg2)}
+.steps{display:grid;grid-template-columns:repeat(3,1fr);gap:32px;margin-top:48px;position:relative}
+.steps::before{content:'';position:absolute;top:48px;left:16.5%;right:16.5%;height:2px;background:linear-gradient(90deg,var(--accent),rgba(0,212,170,.2));display:block}
+.step{text-align:center;position:relative}
+.step-num{width:64px;height:64px;border-radius:50%;background:var(--bg);border:2px solid var(--accent);display:inline-flex;align-items:center;justify-content:center;font-size:1.4rem;font-weight:800;color:var(--accent);margin-bottom:20px;position:relative;z-index:1}
+.step h3{font-size:1.15rem;margin-bottom:8px}
+.step p{color:var(--text2);font-size:.92rem;max-width:280px;margin:0 auto}
+
+/* PRICING */
+.pricing-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:24px;margin-top:48px}
+.price-card{background:var(--bg2);border:1px solid rgba(255,255,255,.06);border-radius:16px;padding:36px;position:relative;transition:transform .3s,border-color .3s}
+.price-card:hover{transform:translateY(-4px)}
+.price-card.featured{border-color:var(--accent);background:linear-gradient(180deg,rgba(0,212,170,.06),var(--bg2))}
+.price-card.featured::before{content:'MOST POPULAR';position:absolute;top:-13px;left:50%;transform:translateX(-50%);background:var(--accent);color:var(--bg);padding:4px 16px;border-radius:50px;font-size:.7rem;font-weight:700;letter-spacing:1px}
+.price-tier{font-size:.85rem;font-weight:600;color:var(--accent);text-transform:uppercase;letter-spacing:1px;margin-bottom:8px}
+.price-amount{font-size:2.4rem;font-weight:800;margin-bottom:4px}
+.price-amount span{font-size:.9rem;font-weight:400;color:var(--text2)}
+.price-period{color:var(--text2);font-size:.85rem;margin-bottom:24px}
+.price-desc{color:var(--text2);font-size:.85rem;font-style:italic;margin-bottom:20px;padding-bottom:20px;border-bottom:1px solid rgba(255,255,255,.06)}
+.price-features{list-style:none;margin-bottom:32px}
+.price-features li{padding:8px 0;color:var(--text2);font-size:.9rem;display:flex;align-items:start;gap:10px}
+.price-features li::before{content:'✓';color:var(--accent);font-weight:700;flex-shrink:0}
+.price-btn{display:block;text-align:center;padding:14px;border-radius:10px;font-weight:700;font-size:.95rem;transition:all .3s}
+.price-btn-primary{background:var(--accent);color:var(--bg)}
+.price-btn-primary:hover{box-shadow:0 4px 20px rgba(0,212,170,.3);transform:translateY(-1px)}
+.price-btn-outline{border:2px solid rgba(0,212,170,.3);color:var(--accent)}
+.price-btn-outline:hover{border-color:var(--accent);background:rgba(0,212,170,.06)}
+
+/* ABOUT */
+.about{background:var(--bg2)}
+.about-content{display:flex;gap:48px;align-items:center;margin-top:48px}
+.about-text{flex:1}
+.about-text p{color:var(--text2);margin-bottom:16px;font-size:1.02rem}
+.about-text p:first-child{font-size:1.15rem;color:var(--text)}
+.cred-tags{display:flex;flex-wrap:wrap;gap:8px;margin-top:24px}
+.cred-tag{background:rgba(0,212,170,.08);border:1px solid rgba(0,212,170,.2);color:var(--accent);padding:6px 14px;border-radius:50px;font-size:.8rem;font-weight:600}
+
+/* FAQ */
+.faq-list{max-width:720px;margin:0 auto}
+.faq-item{border-bottom:1px solid rgba(255,255,255,.06);padding:24px 0}
+.faq-q{font-size:1.05rem;font-weight:700;margin-bottom:10px;cursor:default}
+.faq-a{color:var(--text2);font-size:.95rem;line-height:1.7}
+
+/* CTA */
+.cta-section{background:linear-gradient(135deg,rgba(0,212,170,.08),rgba(0,212,170,.02));border-top:1px solid rgba(0,212,170,.1);border-bottom:1px solid rgba(0,212,170,.1);text-align:center}
+.cta-section .section-title{max-width:none}
+.cta-section .section-sub{margin:0 auto 36px}
+
+/* FOOTER */
+footer{padding:48px 0 32px;border-top:1px solid rgba(255,255,255,.04)}
+.footer-grid{display:flex;justify-content:space-between;align-items:start;gap:32px;margin-bottom:32px;flex-wrap:wrap}
+.footer-brand .logo{margin-bottom:8px;display:flex}
+.footer-brand p{color:var(--text2);font-size:.85rem;max-width:280px}
+.footer-links h4{font-size:.85rem;color:var(--text2);text-transform:uppercase;letter-spacing:1px;margin-bottom:12px}
+.footer-links a{display:block;color:var(--text2);font-size:.9rem;padding:4px 0;transition:color .2s}
+.footer-links a:hover{color:var(--accent)}
+.footer-bottom{text-align:center;padding-top:24px;border-top:1px solid rgba(255,255,255,.04);color:var(--text2);font-size:.8rem}
+
+/* RESPONSIVE */
+@media(max-width:768px){
+nav ul{display:none}
+.menu-toggle{display:block}
+.hero h1{font-size:2.2rem}
+.hero-stats{flex-direction:column;gap:20px}
+.problem-grid,.steps,.pricing-grid{grid-template-columns:1fr}
+.steps::before{display:none}
+.solution-flex,.about-content{flex-direction:column}
+.solution-visual{order:-1}
+.box-visual{width:200px;height:200px}
+.footer-grid{flex-direction:column;gap:24px}
+.hero-buttons{flex-direction:column}
+.btn-outline{margin-left:0}
+.btn{text-align:center}
+}
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+<div class="container">
+<div class="logo">
+<svg class="logo-svg" width="36" height="36" viewBox="0 0 36 36" fill="none" xmlns="http://www.w3.org/2000/svg">
+<polygon points="6,30 16,4 20,4 10,30" fill="#00D4AA"/>
+<polygon points="15,30 25,4 28,4 18,30" fill="#00D4AA" opacity="0.55"/>
+<circle cx="28" cy="10" r="2.5" fill="#00D4AA"/>
+<circle cx="32" cy="20" r="1.8" fill="#00D4AA" opacity="0.6"/>
+<line x1="28" y1="10" x2="32" y2="20" stroke="#00D4AA" stroke-width="1" opacity="0.4"/>
+<circle cx="24" cy="18" r="1.5" fill="#00D4AA" opacity="0.45"/>
+<line x1="28" y1="10" x2="24" y2="18" stroke="#00D4AA" stroke-width="0.8" opacity="0.35"/>
+</svg>
+Razor<span>Edge</span> AI
+</div>
+<ul>
+<li><a href="#problem">Why AI</a></li>
+<li><a href="#how">How It Works</a></li>
+<li><a href="#pricing">Pricing</a></li>
+<li><a href="#about">About</a></li>
+<li><a href="#faq">FAQ</a></li>
+</ul>
+<a href="mailto:rezah.reid@gmail.com" class="nav-cta">Get Started</a>
+<button class="menu-toggle" onclick="document.querySelector('nav ul').style.display=document.querySelector('nav ul').style.display==='flex'?'none':'flex'" aria-label="Menu">☰</button>
+</div>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+<div class="container">
+<div class="hero-content">
+<div class="hero-badge fade-up">🇿🇦 Built in South Africa</div>
+<h1 class="fade-up delay-1"><span>AI Power.</span><br>Made Simple.</h1>
+<p class="fade-up delay-2">Pre-configured AI hardware that gives your business superpowers — without the tech headaches or enterprise price tags. Just plug in and go.</p>
+<div class="hero-buttons fade-up delay-3">
+<a href="#pricing" class="btn btn-primary">See Pricing</a>
+<a href="#how" class="btn btn-outline">How It Works</a>
+</div>
+<div class="hero-stats fade-up delay-3">
+<div><strong>Zero</strong><span>Technical skill needed</span></div>
+<div><strong>R7,500</strong><span>Starting price</span></div>
+<div><strong>1 Day</strong><span>Setup to AI-ready</span></div>
+</div>
+</div>
+</div>
+</section>
+
+<!-- PROBLEM -->
+<section class="problem" id="problem">
+<div class="container">
+<div class="section-label">The Problem</div>
+<div class="section-title">AI Is Powerful. But It's Not Built for You. Yet.</div>
+<div class="section-sub">Everyone's talking about AI. But for most South African businesses, the reality looks very different.</div>
+<div class="problem-grid">
+<div class="problem-card">
+<div class="problem-icon">🧩</div>
+<h3>Too Complex</h3>
+<p>Cloud platforms, APIs, model training, prompt engineering — it's a maze designed for developers, not business owners.</p>
+</div>
+<div class="problem-card">
+<div class="problem-icon">💸</div>
+<h3>Too Expensive</h3>
+<p>Enterprise AI solutions cost tens of thousands per month. That's fine for corporates. Not for the rest of us.</p>
+</div>
+<div class="problem-card">
+<div class="problem-icon">🔒</div>
+<h3>Too Gatekept</h3>
+<p>Your data goes to foreign servers. You depend on subscriptions. You never truly own the tools you use.</p>
+</div>
+</div>
+</div>
+</section>
+
+<!-- SOLUTION -->
+<section class="solution" id="solution">
+<div class="container">
+<div class="section-label">The Solution</div>
+<div class="section-title">Your Own AI. In a Box.</div>
+<div class="solution-flex">
+<div class="solution-text">
+<h3>Meet OpenClaw — AI that just works.</h3>
+<p>We deliver a pre-configured AI hardware box to your door. It comes loaded with powerful AI tools — ready to use the moment you plug it in. No cloud dependency. No technical skills. No nonsense.</p>
+<ul class="solution-features">
+<li>AI writing, analysis, and automation tools built in</li>
+<li>Your data stays on your hardware — 100% private</li>
+<li>Works offline — no internet dependency for core features</li>
+<li>We handle all setup, updates, and support</li>
+<li>South African support from someone who gets your business</li>
+</ul>
+</div>
+<div class="solution-visual">
+<div class="box-visual">
+<div class="icon">⚡</div>
+<span>OpenClaw</span>
+</div>
+</div>
+</div>
+</div>
+</section>
+
+<!-- HOW IT WORKS -->
+<section class="how" id="how">
+<div class="container">
+<div class="section-label">How It Works</div>
+<div class="section-title">Three Steps to AI-Powered Business</div>
+<div class="section-sub">No learning curve. No waiting months. You're up and running in a day.</div>
+<div class="steps">
+<div class="step">
+<div class="step-num">1</div>
+<h3>Choose Your Plan</h3>
+<p>Pick the tier that fits your business. Not sure? We'll help you figure it out — no pressure, no upsell.</p>
+</div>
+<div class="step">
+<div class="step-num">2</div>
+<h3>We Set It Up</h3>
+<p>We deliver your OpenClaw box, install it, configure it for your specific needs, and train you to use it.</p>
+</div>
+<div class="step">
+<div class="step-num">3</div>
+<h3>Start Using AI</h3>
+<p>Generate content, analyse data, automate tasks, and work smarter — from day one. We're a call away if you need us.</p>
+</div>
+</div>
+</div>
+</section>
+
+<!-- PRICING -->
+<section class="pricing" id="pricing">
+<div class="container">
+<div class="section-label">Pricing</div>
+<div class="section-title">Honest Pricing. No Hidden Fees.</div>
+<div class="section-sub">Every plan includes setup and training. Pick what fits.</div>
+<div class="pricing-grid">
+<div class="price-card">
+<div class="price-tier">Essentials</div>
+<div class="price-amount">R7,500</div>
+<div class="price-period">Once-off payment</div>
+<div class="price-desc">Perfect for individuals and solopreneurs who already have a Mac or PC</div>
+<ul class="price-features">
+<li>AI image installation &amp; configuration on YOUR existing hardware</li>
+<li>Full OpenClaw AI suite setup and optimization</li>
+<li>On-site installation and configuration</li>
+<li>2 hours hands-on training</li>
+<li>Email support for first 30 days</li>
+</ul>
+<a href="mailto:rezah.reid@gmail.com?subject=Essentials%20Plan%20Enquiry" class="price-btn price-btn-outline">Get Started</a>
+</div>
+<div class="price-card featured">
+<div class="price-tier">Professional</div>
+<div class="price-amount">R15,000 <span>+ R1,500/mo</span></div>
+<div class="price-period">Setup fee + monthly support</div>
+<div class="price-desc">Perfect for growing businesses wanting a dedicated AI workstation</div>
+<ul class="price-features">
+<li>Everything in Essentials, PLUS:</li>
+<li>Mid-range iMac included (24" M3, 16GB RAM, 512GB SSD)</li>
+<li>Pre-configured and ready to use out of the box</li>
+<li>Ongoing technical support</li>
+<li>Monthly performance optimization</li>
+<li>Priority assistance (same-day response)</li>
+<li>New tool rollouts &amp; updates</li>
+</ul>
+<a href="mailto:rezah.reid@gmail.com?subject=Professional%20Plan%20Enquiry" class="price-btn price-btn-primary">Get Started</a>
+</div>
+<div class="price-card">
+<div class="price-tier">Business</div>
+<div class="price-amount">R25,000 <span>+ R3,500/mo</span></div>
+<div class="price-period">Setup fee + monthly support</div>
+<div class="price-desc">Perfect for established businesses wanting mobile AI capability</div>
+<ul class="price-features">
+<li>Everything in Professional, PLUS:</li>
+<li>MacBook Air M3 included (15", 24GB RAM, 512GB SSD) — portable AI powerhouse</li>
+<li>Custom AI configuration for your workflow</li>
+<li>Dedicated support channel</li>
+<li>Advanced integrations (CRM, ERP, email, etc.)</li>
+<li>Team training (up to 10 people)</li>
+<li>Quarterly strategy reviews</li>
+</ul>
+<a href="mailto:rezah.reid@gmail.com?subject=Business%20Plan%20Enquiry" class="price-btn price-btn-outline">Contact Us</a>
+</div>
+</div>
+</div>
+</section>
+
+<!-- ABOUT -->
+<section class="about" id="about">
+<div class="container">
+<div class="section-label">About</div>
+<div class="section-title">Built by Someone Who's Been in the Trenches</div>
+<div class="about-content">
+<div class="about-text">
+<p>RazorEdge AI is the brainchild of Rezah Reid — a tech veteran with 20+ years building systems that actually work.</p>
+<p>From software engineering in London to leading technology in South African financial services, to deep-diving into AI research — Rezah has seen firsthand how transformative AI can be, and how locked out most people are from using it.</p>
+<p>RazorEdge AI exists to change that. To take the most powerful technology of our generation and make it accessible to everyone — not just those with engineering teams and enterprise budgets.</p>
+<div class="cred-tags">
+<span class="cred-tag">BSc Computer Science — UCT</span>
+<span class="cred-tag">BA Psychology — UCT</span>
+<span class="cred-tag">MBA — UCT GSB</span>
+<span class="cred-tag">20+ Years in Tech</span>
+<span class="cred-tag">AI Researcher</span>
+</div>
+</div>
+</div>
+</div>
+</section>
+
+<!-- FAQ -->
+<section class="faq" id="faq">
+<div class="container">
+<div class="section-label" style="text-align:center">FAQ</div>
+<div class="section-title" style="text-align:center">Questions? We've Got Answers.</div>
+<div class="faq-list" style="margin-top:48px">
+<div class="faq-item">
+<div class="faq-q">Do I need any technical skills to use this?</div>
+<div class="faq-a">Absolutely not. If you can use a web browser, you can use OpenClaw. We handle all the technical setup. You just use the tools — they're designed to be as simple as Google Search.</div>
+</div>
+<div class="faq-item">
+<div class="faq-q">What can I actually do with it?</div>
+<div class="faq-a">Write emails, proposals, and marketing copy. Analyse documents and data. Automate repetitive tasks. Get a 24/7 AI assistant that knows your business. The use cases grow as AI evolves — and your box evolves with it.</div>
+</div>
+<div class="faq-item">
+<div class="faq-q">Is my data safe?</div>
+<div class="faq-a">Your data never leaves your hardware. Unlike cloud AI services, everything runs locally on your OpenClaw box. No third-party servers, no data harvesting, no privacy concerns. It's yours.</div>
+</div>
+<div class="faq-item">
+<div class="faq-q">What happens if something breaks?</div>
+<div class="faq-a">Professional and Business plans include ongoing support — just reach out and we'll sort it. Essentials plan customers get 30 days of email support, and can always upgrade later. We're based in Cape Town, so you're not waiting on a timezone halfway around the world.</div>
+</div>
+<div class="faq-item">
+<div class="faq-q">Do I need my own hardware?</div>
+<div class="faq-a">Only for the Essentials plan — that's designed for people who already have a Mac or PC. The Professional plan includes an iMac, and the Business plan includes a MacBook Air, both pre-configured and ready to go.</div>
+</div>
+<div class="faq-item">
+<div class="faq-q">Can I try before I buy?</div>
+<div class="faq-a">We offer free consultations where we'll assess your needs and show you exactly what the AI can do for your business. No commitment, no pressure. Just reach out.</div>
+</div>
+</div>
+</div>
+</section>
+
+<!-- CTA -->
+<section class="cta-section">
+<div class="container">
+<div class="section-label">Ready?</div>
+<div class="section-title">Stop Watching. Start Using AI.</div>
+<div class="section-sub">Book a free consultation. We'll show you exactly how AI can work for your business — no jargon, no pressure.</div>
+<a href="mailto:rezah.reid@gmail.com?subject=RazorEdge%20AI%20—%20Free%20Consultation" class="btn btn-primary">Book Free Consultation →</a>
+</div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+<div class="container">
+<div class="footer-grid">
+<div class="footer-brand">
+<div class="logo">
+<svg class="logo-svg" width="36" height="36" viewBox="0 0 36 36" fill="none" xmlns="http://www.w3.org/2000/svg">
+<polygon points="6,30 16,4 20,4 10,30" fill="#00D4AA"/>
+<polygon points="15,30 25,4 28,4 18,30" fill="#00D4AA" opacity="0.55"/>
+<circle cx="28" cy="10" r="2.5" fill="#00D4AA"/>
+<circle cx="32" cy="20" r="1.8" fill="#00D4AA" opacity="0.6"/>
+<line x1="28" y1="10" x2="32" y2="20" stroke="#00D4AA" stroke-width="1" opacity="0.4"/>
+<circle cx="24" cy="18" r="1.5" fill="#00D4AA" opacity="0.45"/>
+<line x1="28" y1="10" x2="24" y2="18" stroke="#00D4AA" stroke-width="0.8" opacity="0.35"/>
+</svg>
+Razor<span>Edge</span> AI
+</div>
+<p>Pre-configured AI hardware for South African businesses. AI Power. Made Simple.</p>
+</div>
+<div class="footer-links">
+<h4>Quick Links</h4>
+<a href="#problem">Why AI</a>
+<a href="#how">How It Works</a>
+<a href="#pricing">Pricing</a>
+<a href="#about">About</a>
+<a href="#faq">FAQ</a>
+</div>
+<div class="footer-links">
+<h4>Contact</h4>
+<a href="mailto:rezah.reid@gmail.com">rezah.reid@gmail.com</a>
+<a href="https://razoredge.co.za">razoredge.co.za</a>
+</div>
+</div>
+<div class="footer-bottom">
+<p>Made in Cape Town 🇿🇦 · © 2026 RazorEdge AI. All rights reserved.</p>
+</div>
+</div>
+</footer>
+
+</body>
+</html>
